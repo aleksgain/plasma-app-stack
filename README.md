@@ -4,7 +4,7 @@ A macOS-style **Applications stack** for the KDE Plasma 6 panel or dock.
 Click the icon and a grid of all your installed apps pops up, sorted A–Z;
 click an app to launch it.
 
-![App Stack pop-up showing a grid of installed apps](screenshot.png)
+![App Stack open from a left-side dock, showing a grid of installed apps](screenshot.png)
 
 - Uses Plasma's own app list, so it shows proper app names and themed icons
   and updates itself when apps are installed or removed
