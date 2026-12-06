@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="icon" type="String">
+      <label>Icon shown in the panel</label>
+      <default>folder-applications</default>
+    </entry>
+    <entry name="iconSize" type="Int">
+      <label>App icon size in the grid, in pixels</label>
+      <default>48</default>
+    </entry>
+    <entry name="columns" type="Int">
+      <label>Number of grid columns</label>
+      <default>6</default>
+    </entry>
+    <entry name="rows" type="Int">
+      <label>Number of visible grid rows (the rest scrolls)</label>
+      <default>4</default>
+    </entry>
+    <entry name="singleClick" type="Bool">
+      <label>Launch apps with a single click instead of a double click</label>
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>

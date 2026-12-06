@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "aleksgain"
+            }
+        ],
+        "BugReportUrl": "https://github.com/aleksgain/plasma-app-stack/issues",
+        "Category": "Application Launchers",
+        "Description": "macOS-style Applications stack for your dock: a grid of all installed apps that launch with a single click",
+        "EnabledByDefault": true,
+        "Icon": "folder-applications",
+        "Id": "com.github.aleksgain.appstack",
+        "License": "GPL-2.0+",
+        "Name": "App Stack",
+        "Version": "1.0.0",
+        "Website": "https://github.com/aleksgain/plasma-app-stack"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

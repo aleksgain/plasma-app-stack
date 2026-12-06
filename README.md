@@ -1,0 +1,43 @@
+# App Stack
+
+A macOS-style **Applications stack** for the KDE Plasma 6 panel or dock.
+Click the icon and a grid of all your installed apps pops up, sorted A–Z;
+click an app to launch it.
+
+- Uses Plasma's own app list, so it shows proper app names and themed icons
+  and updates itself when apps are installed or removed
+- Single-click launch by default (double-click optional)
+- Configurable panel icon, app icon size (32–96 px), columns and visible rows
+
+## Install
+
+From the KDE Store: right-click your panel → **Add Widgets…** → **Get New Widgets…** → search for **App Stack**.
+
+From source:
+
+```sh
+git clone https://github.com/aleksgain/plasma-app-stack.git
+cd plasma-app-stack
+kpackagetool6 -t Plasma/Applet -i package     # first install
+kpackagetool6 -t Plasma/Applet -u package     # update an existing install
+```
+
+Then add **App Stack** to a panel like any other widget.
+
+## Build a .plasmoid for upload
+
+```sh
+./build.sh      # writes dist/app-stack-<version>.plasmoid
+```
+
+## Requirements
+
+Plasma 6.0 or newer.
+
+App Stack relies on `org.kde.plasma.private.kicker`, the same internal module
+Plasma's built-in launchers use. It isn't a stable public API, so a future Plasma
+release could require an update — please open an issue if it breaks.
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).
