@@ -1,5 +1,7 @@
 # App Stack
 
+[![KDE Store](https://img.shields.io/badge/KDE%20Store-App%20Stack-1d99f3?logo=kde&logoColor=white)](https://store.kde.org/p/2383697/)
+
 A macOS-style **Applications stack** for the KDE Plasma 6 panel or dock.
 Click the icon and a grid of all your installed apps pops up, sorted A–Z;
 click an app to launch it.
@@ -13,7 +15,7 @@ click an app to launch it.
 
 ## Install
 
-From the KDE Store: right-click your panel → **Add Widgets…** → **Get New Widgets…** → search for **App Stack**.
+From the [KDE Store](https://store.kde.org/p/2383697/): right-click your panel → **Add Widgets…** → **Get New Widgets…** → **Download New Plasma Widgets…** → search for **App Stack**.
 
 From source:
 
