@@ -28,11 +28,17 @@ kpackagetool6 -t Plasma/Applet -u package     # update an existing install
 
 Then add **App Stack** to a panel like any other widget.
 
-## Build a .plasmoid for upload
+## Releasing
 
-```sh
-./build.sh      # writes dist/app-stack-<version>.plasmoid
-```
+1. Bump `Version` in `package/metadata.json` and commit.
+2. Tag and push: `git tag v1.2.0 && git push origin main v1.2.0`
+3. The [Release workflow](.github/workflows/release.yml) builds the `.plasmoid`
+   and publishes it on the [Releases page](https://github.com/aleksgain/plasma-app-stack/releases).
+   It fails if the tag doesn't match the version in `metadata.json`.
+4. Upload that file on the [KDE Store page](https://store.kde.org/p/2383697/)
+   (the store has no upload API, so this step is manual).
+
+To build locally instead: `./build.sh` writes `dist/app-stack-<version>.plasmoid`.
 
 ## Requirements
 

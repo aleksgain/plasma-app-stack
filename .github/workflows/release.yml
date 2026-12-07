@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag like v1.2.0 to build the .plasmoid and publish a GitHub Release.
+# The KDE Store has no upload API, so upload the attached file there by hand.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches metadata.json version
+        run: |
+          version=$(jq -r .KPlugin.Version package/metadata.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match metadata.json version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Validate package
+        run: |
+          jq -e '.KPlugin.Id and .KPlugin.Name and .KPackageStructure == "Plasma/Applet"' package/metadata.json > /dev/null
+          test -f package/contents/ui/main.qml
+
+      - name: Build .plasmoid
+        run: echo "FILE=$(./build.sh)" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$FILE" \
+            --title "App Stack $VERSION" \
+            --generate-notes \
+            --notes "Install from the [KDE Store](https://store.kde.org/p/2383697/), or download the .plasmoid below and run \`kpackagetool6 -t Plasma/Applet -i <file>\` (use \`-u\` to update)."
