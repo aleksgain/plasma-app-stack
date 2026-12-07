@@ -1,13 +1,23 @@
 name: Release
 
-# Push a tag like v1.2.0 to build the .plasmoid and publish a GitHub Release.
+# Bump "Version" in package/metadata.json and push to main: this tags the
+# commit as v<version>, builds the .plasmoid and publishes a GitHub Release.
+# Pushing a v* tag by hand works too. If the version already has a release,
+# nothing happens.
 # The KDE Store has no upload API, so upload the attached file there by hand.
 on:
   push:
+    branches: [main]
+    paths: [package/metadata.json]
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -15,28 +25,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check tag matches metadata.json version
+      - name: Read version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -r .KPlugin.Version package/metadata.json)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+          tag="v$version"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match metadata.json version $version"
             exit 1
           fi
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists, nothing to do."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
 
       - name: Validate package
+        if: env.SKIP != '1'
         run: |
           jq -e '.KPlugin.Id and .KPlugin.Name and .KPackageStructure == "Plasma/Applet"' package/metadata.json > /dev/null
           test -f package/contents/ui/main.qml
 
       - name: Build .plasmoid
+        if: env.SKIP != '1'
         run: echo "FILE=$(./build.sh)" >> "$GITHUB_ENV"
 
-      - name: Publish GitHub Release
+      - name: Tag and publish GitHub Release
+        if: env.SKIP != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$FILE" \
+          # creates the tag on this commit if it doesn't exist yet
+          gh release create "$TAG" "$FILE" \
+            --target "$GITHUB_SHA" \
             --title "App Stack $VERSION" \
             --generate-notes \
             --notes "Install from the [KDE Store](https://store.kde.org/p/2383697/), or download the .plasmoid below and run \`kpackagetool6 -t Plasma/Applet -i <file>\` (use \`-u\` to update)."

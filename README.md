@@ -30,15 +30,16 @@ Then add **App Stack** to a panel like any other widget.
 
 ## Releasing
 
-1. Bump `Version` in `package/metadata.json` and commit.
-2. Tag and push: `git tag v1.2.0 && git push origin main v1.2.0`
-3. The [Release workflow](.github/workflows/release.yml) builds the `.plasmoid`
-   and publishes it on the [Releases page](https://github.com/aleksgain/plasma-app-stack/releases).
-   It fails if the tag doesn't match the version in `metadata.json`.
-4. Upload that file on the [KDE Store page](https://store.kde.org/p/2383697/)
-   (the store has no upload API, so this step is manual).
+Bump `Version` in `package/metadata.json` and push to `main`. The
+[Release workflow](.github/workflows/release.yml) then tags the commit as
+`v<version>`, builds the `.plasmoid` and publishes it on the
+[Releases page](https://github.com/aleksgain/plasma-app-stack/releases).
+Pushes that don't change the version don't release anything.
 
-To build locally instead: `./build.sh` writes `dist/app-stack-<version>.plasmoid`.
+Then upload the new file on the [KDE Store page](https://store.kde.org/p/2383697/)
+(the store has no upload API, so this step is manual).
+
+To build locally: `./build.sh` writes `dist/app-stack-<version>.plasmoid`.
 
 ## Requirements
 
